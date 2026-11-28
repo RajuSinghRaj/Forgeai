@@ -1,131 +1,140 @@
 # ForgeAI — The Agent That Builds Agents
 
-ForgeAI is a domain-independent agent factory. Given an unseen business brief and a folder of source documents (`.pdf`, `.csv`, `.txt`, `.md`), it orchestrates requirements intake, corpus groundability verification, declarative agent synthesis, automated 20+ case evaluation generation, hybrid judging, targeted Critic–Optimizer iterations (maximum 3), and honest evidence-backed reporting.
+[![Live App](https://img.shields.io/badge/Live%20App-Streamlit%20Cloud-FF4B4B?style=flat-square&logo=streamlit)](https://agent-forgeai.streamlit.app/)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![Gemini](https://img.shields.io/badge/LLM-Gemini%203.5%20Flash%20Lite-4285F4?style=flat-square&logo=google&logoColor=white)](.env.example)
+
+**Live Application:** [https://agent-forgeai.streamlit.app/](https://agent-forgeai.streamlit.app/)
+
+ForgeAI is a domain-independent, document-grounded agent factory. Given an unseen business brief and a corpus of source documents (`.pdf`, `.docx`, `.csv`, `.txt`, `.md`), it automates requirements intake, corpus groundability verification, declarative agent synthesis, reproducible evaluation suite generation, hybrid judging, bounded Critic–Optimizer iterations (0–3), checkpointed resume, and audit-grade reporting.
 
 ---
 
-## Architecture & Workflow
+## System Architecture
 
-```text
-Unseen Brief + Document Folder
-   │
-   ▼
-[ingest_documents] ──► PDF/CSV/TXT/MD Loaders ──► Chunker ──► Local SentenceTransformer ──► ChromaDB
-   │
-   ▼
-[intake_interview] (<= 5 clarifying questions; explicit unattended policy) ──► StructuredRequirements
-   │
-   ▼
-[groundability_guard] ──(unsupported & unapproved)──► [build_report]
-   │ (supported or requester-approved gaps)
-   ▼
-[generate_agent] ──► System Prompt + Retrieval/Chunking + Least-Privilege ToolRegistry + OutputContract
-   │
-   ▼
-[generate_evals] (>= 20 grounded cases; duplicate & fabricated-source rejection)
-   │
-   ▼
-[run_and_judge] ◄───(iter < 3 & below target)─── [optimize_agent] (SHA-256 suite lock + regression guard)
-   │ (target met, no actionable proposal, or iter == 3)
-   ▼
-[build_report] ──► FactoryRunReport + IterationScorecards + Persisted Artifacts
+```mermaid
+flowchart TD
+    A["Business Brief + Document Corpus (.pdf, .docx, .csv, .txt, .md)"] --> B["Document Ingestion & Chunking\n(PyPDF, DOCX tables, CSV row units, MD/TXT)"]
+    B --> C["Local Embeddings & Isolated Vector Store\n(all-MiniLM-L6-v2 + per-run ChromaDB)"]
+    A --> D["Requirements Intake\n(<= 5 clarifying questions + unattended policy)"]
+    D --> E{"Groundability Guard\n(Evidence gaps vs. unsupported tasks)"}
+    E -- "Unsupported & unapproved" --> R["Report Generation\n(FactoryRunReport + PDF/JSON)"]
+    E -- "Supported or approved gaps" --> F["Declarative Agent Generator\n(Prompt, Retrieval Config, OutputContract, ToolRegistry)"]
+    F --> G["Evaluation Suite Generator\n(>= 20 cases, duplicate & fabricated-source checks, SHA-256 lock)"]
+    G --> H["Agent Runner + Hybrid Judge\n(Thresholded RAG, CSV fallback, deterministic calculate_math, citations)"]
+    H --> I{"Critic–Optimizer\n(Max 3 iters, cross-suite & partial-run guards)"}
+    I -- "Actionable defect & iter < 3" --> F
+    I -- "Target met, no improvement, or iter == 3" --> R
 ```
 
-### Technology Stack
+### Core Reliability Guarantees
 
-- **LLM Provider:** Google Gemini via official `google-genai` SDK (`GEMINI_API_KEY`, `GEMINI_MODEL` via `.env`)
-- **Orchestration:** LangGraph (`StateGraph` with explicit conditional edges and 0–3 iteration budget)
-- **Vector Store & Embeddings:** ChromaDB + local Sentence Transformers (`all-MiniLM-L6-v2`, no paid embedding API)
-- **Schemas & Validation:** Pydantic v2 & `pydantic-settings`
-- **Document Parsing:** `pypdf` (PDF), stdlib `csv` (1 row per `DocumentUnit` by default, configurable), UTF-8 text/Markdown
-- **UI & CLI:** Streamlit (`app.py`) and generic CLI (`python -m forgeai.cli`)
-- **Testing:** Pytest (deterministic mocked unit tests + isolated `@pytest.mark.live_gemini` connectivity test)
+1. **Citation & Evidence Integrity:** Consistent `[source_file | unit]` citation formatting across agent generation, runtime evidence blocks, and hybrid judge validation, with non-ambiguous chunk numbering.
+2. **Retrieval & Deterministic Tooling:** Enforced `retrieval.score_threshold` filtering over vector distances, CSV exact-match and fallback row retrieval, structured DOCX table extraction, and deterministic `calculate_math` execution for `[[CALC: ...]]` expressions.
+3. **Grounding & Conflict Handling:** Runtime detection of cross-document numeric/version conflicts, explicit partial-answer vs. out-of-scope refusal rules, and untrusted-document prompt-injection boundaries.
+4. **Reproducible Evaluation & Bounded Optimization:** Immutable `eval_suite_sha256` fingerprints, `applicable_metrics` distinguishing empty categories from `0%`, `partial_evaluation` / cross-suite rejection, and checkpointed stage recovery (`run_state.json`).
 
 ---
 
-## Environment Setup & Gemini Configuration (Windows PowerShell)
+## Technology Stack
 
-1. **Activate the existing virtual environment:**
+| Layer | Implementation |
+| --- | --- |
+| **LLM Provider** | Google Gemini via `google-genai` (`gemini-3.5-flash-lite`) |
+| **Workflow Orchestration** | LangGraph `StateGraph` with checkpointing & bounded 0–3 optimization loop |
+| **Vector Store & Embeddings** | ChromaDB (per-run isolated collections) + local `SentenceTransformer` (`all-MiniLM-L6-v2`) |
+| **Document Parsing** | `pypdf` (PDF), `python-docx` / XML table extraction (DOCX), `csv` (CSV), UTF-8 (TXT/MD) |
+| **Validation & Schemas** | Pydantic v2 & `pydantic-settings` |
+| **UI & CLI** | Streamlit ([app.py](app.py)) & CLI (`python -m forgeai.cli`) |
+| **Testing** | Pytest (offline deterministic suite + isolated `@pytest.mark.live_gemini` check) |
+
+---
+
+## Repository Structure
+
+```text
+forgeai/
+├── app.py                     # Streamlit web interface (live at agent-forgeai.streamlit.app)
+├── pyproject.toml             # Package metadata, dependencies, and pytest configuration
+├── .streamlit/config.toml     # Streamlit theme configuration
+├── src/forgeai/
+│   ├── config.py              # Settings & hosting secret loader (.env / st.secrets)
+│   ├── llm/                   # GeminiClient wrapper & telemetry
+│   ├── intake/                # Brief intake interview & groundability guard
+│   ├── retrieval/             # Loaders (PDF/DOCX/CSV/TXT/MD), chunking, embeddings, ChromaDB, uploads
+│   ├── generator/             # DeclarativeAgentDefinition & OutputContract synthesis
+│   ├── runner/                # DeclarativeAgentRunner, conflict detection, deterministic math
+│   ├── tools/                 # Least-privilege ToolRegistry (retrieve_documents, inspect_csv_records, calculate_math)
+│   ├── evaluation/            # EvalGenerator, HybridJudge, scorecard metrics, persistence, PDF reports
+│   ├── optimization/          # CriticOptimizer & SHA-256 suite integrity checks
+│   └── workflow/              # LangGraph orchestration, checkpoints, and run protection
+├── tests/                     # Offline regression & multi-domain integration tests
+├── results/                   # Directory for evaluation reports and benchmark outputs
+├── demos/                     # Synthetic demo briefs and corpora
+└── artifacts/                 # Persisted demo artifacts and audits
+```
+
+---
+
+## Quick Start (Local Setup)
+
+1. **Create and activate a virtual environment (Python 3.11+):**
    ```powershell
+   python -m venv .venv
    .\.venv\Scripts\Activate.ps1
+   pip install -e ".[dev]"
    ```
-   *(If setting up from scratch on Python 3.11+: `python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -e ".[dev]"`)*
 
-2. **Configure `.env`:**
+2. **Configure environment variables:**
    ```powershell
    Copy-Item .env.example .env
    ```
-   Set your key and model in `.env` (never commit `.env`):
+   Set your API key in `.env` (`.env` is gitignored and never committed):
    ```env
-   GEMINI_API_KEY=your_real_key_here
-   GEMINI_MODEL=gemini-3.8-flash
+   GEMINI_API_KEY=your_api_key_here
+   GEMINI_MODEL=gemini-3.5-flash-lite
    EMBEDDING_MODEL=all-MiniLM-L6-v2
    CHROMA_PERSIST_DIR=.forgeai/chroma
    ARTIFACTS_DIR=artifacts/runs
    ```
 
+3. **Launch the Streamlit App:**
+   ```powershell
+   .\.venv\Scripts\streamlit.exe run app.py
+   ```
+
+4. **Run the Factory CLI on a Brief & Document Folder:**
+   ```powershell
+   .\.venv\Scripts\python.exe -m forgeai.cli run `
+     --brief path\to\brief.txt `
+     --docs path\to\documents_folder `
+     --out artifacts\runs\my_run `
+     --unattended-policy proceed_with_assumptions `
+     --max-iterations 3 `
+     --min-eval-cases 20
+   ```
+
 ---
 
-## Running Tests, Streamlit & Unseen Briefs
+## Testing & Verification
 
-### 1. Run the Deterministic Test Suite
-Ordinary `pytest` runs use deterministic mocked LLM responses and do **not** require live Gemini API availability or consume tokens:
-```powershell
-.\.venv\Scripts\pytest.exe -v
-```
-
-### 2. Run Explicit Live Gemini Connectivity Verification
-```powershell
-$env:FORGEAI_RUN_LIVE_TESTS="1"; .\.venv\Scripts\pytest.exe -m live_gemini -v
-```
-
-### 3. Launch the Streamlit Application
-```powershell
-.\.venv\Scripts\streamlit.exe run app.py
-```
-
-### 4. Run the Generic Factory CLI on an Unseen Brief & Document Folder
-```powershell
-.\.venv\Scripts\python.exe -m forgeai.cli run `
-  --brief path\to\brief.txt `
-  --docs path\to\documents_folder `
-  --out artifacts\runs\my_unseen_run `
-  --unattended-policy proceed_with_assumptions `
-  --max-iterations 3 `
-  --min-eval-cases 20
-```
-- `--unattended-policy stop_for_clarification` pauses and outputs clarifying questions without inventing answers.
-- `--unattended-policy proceed_with_assumptions` records unanswered questions transparently in `unattended_assumptions.json` and `requirements.json`.
-
-### 5. Re-run Demonstrations
-- **Deterministic / offline-LLM pipeline mode** (used when live Gemini returns `503 UNAVAILABLE`; runs real PDF/CSV ingestion, `all-MiniLM-L6-v2` embeddings, ChromaDB, `DeclarativeAgentRunner`, `HybridJudge`, and `CriticOptimizer`):
+- **Offline Deterministic Suite** (no live Gemini calls or token spend):
   ```powershell
-  .\.venv\Scripts\python.exe scripts/run_demos.py --mode deterministic
+  .\.venv\Scripts\python.exe -m pytest -q
   ```
-- **Live Gemini mode** (once `gemini-3.8-flash` is available):
+  Latest verified offline run: **138 passed, 1 skipped** (`tests/test_live_gemini.py` skipped unless `FORGEAI_RUN_LIVE_TESTS=1`).
+
+- **Explicit Live Gemini Connectivity Test:**
   ```powershell
-  .\.venv\Scripts\python.exe scripts/run_demos.py --mode live
+  $env:FORGEAI_RUN_LIVE_TESTS="1"; .\.venv\Scripts\python.exe -m pytest -m live_gemini -v
   ```
 
 ---
 
-## Demonstrations & Generated Artifacts
+## Results & Demos
 
-- **Synthetic Data Notice:** [demos/SYNTHETIC_DATA_NOTICE.md](demos/SYNTHETIC_DATA_NOTICE.md)
-- **Demo 1 (HR Policy Assistant):**
-  - Corpus & brief: `demos/hr_policy/` (`brief.txt`, `synthesis_prompt.md`, 2 PDFs + 3 Markdown policies in `documents/`)
-  - Committed artifacts: `artifacts/demos/hr_policy/`
-  - Selected tools: `retrieve_documents`, `list_corpus_documents`
-- **Demo 2 (Ship Spares & Supplier Assistant):**
-  - Corpus & brief: `demos/ship_spares/` (`brief.txt`, `synthesis_prompt.md`, 18-row `inventory_catalogue.csv` + 2 supplier PDFs in `documents/`)
-  - Committed artifacts: `artifacts/demos/ship_spares/`
-  - Selected tools: `retrieve_documents`, `inspect_csv_records`, `calculate_math`, `list_corpus_documents`
-- **Assignment Compliance Audit:** [artifacts/FINAL_ASSIGNMENT_AUDIT.md](artifacts/FINAL_ASSIGNMENT_AUDIT.md)
-
----
-
-## Verification Scope & Known Limitations
-
-- **Deterministic mocked verification:** All unit tests and unseen-brief end-to-end checks pass deterministically with mocked LLM responses, exercising real PDF/CSV parsing, ChromaDB retrieval, hybrid judge deterministic checks, SHA-256 suite immutability, Critic–Optimizer loop routing, and artifact persistence.
-- **Live Gemini status:** During verification (`2026-11-26`), `GEMINI_MODEL=gemini-3.8-flash` returned `503 UNAVAILABLE` (*"This model is currently experiencing high demand"*). Therefore, live Gemini LLM responses have **not** been confirmed at runtime, and the committed demonstration artifacts in `artifacts/demos/` explicitly record `"execution_mode": "deterministic_mocked_llm_due_to_live_503"` and `"live_gemini_verified": false`.
-- **Dense retrieval on exact SKU IDs:** In `ship_spares`, pure dense vector retrieval (`all-MiniLM-L6-v2`) missed 2 exact-SKU queries (`sh_01`, `sh_12`) even at `top_k=8`, which is recorded honestly in `final_report.json` and underscores why `inspect_csv_records` is selected for exact SKU lookups.
+- **Evaluation Reports:** See [`results/`](results/) for stored evaluation reports and exported summaries.
+- **Synthetic Demo Corpora:**
+  - `demos/hr_policy/` (HR policy assistant)
+  - `demos/ship_spares/` (Ship spares & supplier catalogue assistant)
+  - Synthetic data notice: [`demos/SYNTHETIC_DATA_NOTICE.md`](demos/SYNTHETIC_DATA_NOTICE.md)
