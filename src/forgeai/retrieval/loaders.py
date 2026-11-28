@@ -200,12 +200,53 @@ def _load_docx(path: Path, rel_path: Path, doc_id: str) -> list[DocumentUnit]:
         raise ValueError(f"Malformed XML inside DOCX file '{rel_path.as_posix()}': {exc}") from exc
 
     ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    w_ns = f"{{{ns['w']}}}"
+
+    def _para_text(para_elem: ET.Element) -> str:
+        runs = [node.text for node in para_elem.findall(".//w:t", ns) if node.text]
+        return "".join(runs).strip()
+
+    def _format_table(tbl_elem: ET.Element) -> list[str]:
+        rows: list[list[str]] = []
+        for tr in tbl_elem.findall("./w:tr", ns):
+            cells: list[str] = []
+            for tc in tr.findall("./w:tc", ns):
+                cell_paras = [_para_text(p) for p in tc.findall(".//w:p", ns)]
+                cell_text = " / ".join(p for p in cell_paras if p).strip()
+                cells.append(cell_text)
+            if any(cells):
+                rows.append(cells)
+        if not rows:
+            return []
+        if len(rows) == 1:
+            return [" | ".join(c for c in rows[0] if c)]
+        headers = [h or f"Column {i + 1}" for i, h in enumerate(rows[0])]
+        table_lines: list[str] = ["Table Columns: " + " | ".join(headers)]
+        for r_idx, row in enumerate(rows[1:], start=1):
+            if len(row) == len(headers):
+                pairs = [f"{h}: {val}" for h, val in zip(headers, row)]
+                table_lines.append(f"Row {r_idx}: " + " | ".join(pairs))
+            else:
+                table_lines.append(f"Row {r_idx}: " + " | ".join(row))
+        return table_lines
+
     blocks: list[str] = []
-    for para in root.findall(".//w:p", ns):
-        runs = [node.text for node in para.findall(".//w:t", ns) if node.text]
-        text = "".join(runs).strip()
-        if text:
-            blocks.append(text)
+    body = root.find("w:body", ns)
+    if body is not None:
+        for child in list(body):
+            if child.tag == f"{w_ns}p":
+                text = _para_text(child)
+                if text:
+                    blocks.append(text)
+            elif child.tag == f"{w_ns}tbl":
+                table_lines = _format_table(child)
+                if table_lines:
+                    blocks.append("\n".join(table_lines))
+    else:
+        for para in root.findall(".//w:p", ns):
+            text = _para_text(para)
+            if text:
+                blocks.append(text)
 
     if not blocks:
         return []

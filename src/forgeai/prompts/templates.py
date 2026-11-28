@@ -186,6 +186,10 @@ the requester's needs and expected response behaviour:
   `required_fields=[]` unless verbatim domain field labels are genuinely
   required—never put internal snake_case identifiers like `answer_summary` or
   `citations` into `required_fields` for Markdown prose.
+- In `citation_format`, require citing exact verbatim source filenames (e.g.
+  `[filename.pdf]` or `[records.csv]`) and, when a document contains an explicit
+  policy/document ID, optionally include it alongside the filename (e.g.
+  `[filename.pdf | DOC-ID]`); never use bare chunk numbers like `[1]`.
 
 Approved Requirements:
 {requirements_json}
@@ -227,6 +231,7 @@ C. Least-Privilege Tool Selection (`tool_selection_draft`):
 
 D. Output Contract (`output_contract`):
 - Align `response_format`, citation requirements, refusal messaging, required/optional fields, and validation rules with the approved requirements and groundability findings.
+- In `citation_format`, require citing exact verbatim source filenames (e.g. `[filename.pdf]` or `[records.csv]`), optionally accompanied by an explicit document/policy ID from the source text; never instruct bare numeric chunk indices like `[1]`.
 - Do NOT put contradictory snake_case `required_fields` (such as `answer_summary` or `citations`) on Markdown or prose contracts; use human-readable `response_sections` for Markdown (`required_fields=[]`) and reserve `required_fields` keys for `response_format="json"` or genuine verbatim labels.
 
 Registered Tools:

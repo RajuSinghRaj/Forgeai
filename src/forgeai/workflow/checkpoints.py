@@ -507,6 +507,13 @@ def load_run_checkpoint(run_dir: Path | str) -> dict[str, Any]:
             cases_path,
             lambda raw: [EvalCase.model_validate(x) for x in json.loads(raw)],
         )
+        seen_ids: set[str] = set()
+        for case in eval_cases:
+            if case.case_id in seen_ids:
+                raise CheckpointCorruptionError(
+                    f"Duplicate case_id `{case.case_id}` in checkpoint eval_cases.json."
+                )
+            seen_ids.add(case.case_id)
         expected_hash = manifest.eval_suite_sha256
         if hash_path.exists():
             file_hash = hash_path.read_text(encoding="utf-8").strip()
@@ -550,7 +557,6 @@ def load_run_checkpoint(run_dir: Path | str) -> dict[str, Any]:
 
     # Restore best_results/best_scorecard and current eval_results from latest completed iteration
     scorecards_loaded = state.get("scorecards") or []
-    best_iter = len(scorecards_loaded) - 1 if scorecards_loaded else 0
     if best_agent is not None and scorecards_loaded:
         best_sc = state.get("baseline_scorecard")
         best_res = state.get("baseline_results")
@@ -561,11 +567,16 @@ def load_run_checkpoint(run_dir: Path | str) -> dict[str, Any]:
             acc_sc = target_dir / f"iteration_{last_acc}_scorecard.json"
             acc_res = target_dir / f"iteration_{last_acc}_results.json"
             if acc_sc.exists() and acc_res.exists():
-                best_sc = _read_validated_json(acc_sc, IterationScorecard.model_validate_json)
+                loaded_sc = _read_validated_json(acc_sc, IterationScorecard.model_validate_json)
+                if loaded_sc.is_partial:
+                    raise CheckpointCorruptionError(
+                        f"Accepted iteration {last_acc} scorecard is marked partial."
+                    )
+                best_sc = loaded_sc
                 best_res = _read_validated_json(
                     acc_res, lambda raw: [EvalCaseResult.model_validate(x) for x in json.loads(raw)]
                 )
-        if best_sc is not None and best_res is not None:
+        if best_sc is not None and best_res is not None and not best_sc.is_partial:
             state["best_scorecard"] = best_sc
             state["best_results"] = best_res
             state["eval_results"] = best_res

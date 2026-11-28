@@ -71,8 +71,9 @@ class ChromaVectorStore:
         *,
         top_k: int = 5,
         where: dict | None = None,
+        score_threshold: float | None = None,
     ) -> list[RetrievedEvidence]:
-        """Query ChromaDB and return `RetrievedEvidence` items with full source metadata."""
+        """Query ChromaDB and return `RetrievedEvidence` items filtered by cosine similarity."""
         if self.count() == 0:
             return []
 
@@ -95,14 +96,20 @@ class ChromaVectorStore:
             meta = metas[idx] if idx < len(metas) and metas[idx] else {}
             doc_text = docs[idx] if idx < len(docs) else ""
             dist = float(distances[idx]) if idx < len(distances) and distances[idx] is not None else None
+            # Collection uses hnsw:space="cosine", where distance = 1 - cosine_similarity.
+            sim = (1.0 - dist) if dist is not None else None
+            if score_threshold is not None and sim is not None and sim < score_threshold:
+                continue
             evidences.append(
                 RetrievedEvidence(
                     chunk_id=str(chunk_id),
                     doc_id=str(meta.get("doc_id", "unknown")),
                     source_file=str(meta.get("source_file", "unknown")),
                     unit_label=str(meta.get("unit_label", "unknown")),
+                    section=(str(meta["section"]) if meta.get("section") else None),
                     text_excerpt=doc_text,
                     distance=dist,
+                    similarity=round(sim, 6) if sim is not None else None,
                 )
             )
         return evidences
@@ -144,6 +151,7 @@ class ChromaVectorStore:
                         doc_id=str(meta.get("doc_id", "unknown")),
                         source_file=str(meta.get("source_file", "unknown")),
                         unit_label=str(meta.get("unit_label", "unknown")),
+                        section=(str(meta["section"]) if meta.get("section") else None),
                         text_excerpt=doc_text,
                         distance=0.0,
                     )
@@ -213,6 +221,7 @@ class ChromaVectorStore:
                 doc_id=str(meta.get("doc_id", "unknown")),
                 source_file=str(meta.get("source_file", "unknown")),
                 unit_label=str(meta.get("unit_label", "unknown")),
+                section=(str(meta["section"]) if meta.get("section") else None),
                 text_excerpt=doc_text,
                 distance=None,
             )

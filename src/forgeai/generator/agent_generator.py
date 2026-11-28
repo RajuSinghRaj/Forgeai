@@ -51,12 +51,37 @@ def _slugify(value: str, fallback: str = "forgeai_agent") -> str:
     return cleaned[:48] or fallback
 
 
+def _detect_requirement_conflicts(
+    requirements: StructuredRequirements,
+    groundability: GroundabilityReport,
+) -> list[str]:
+    """Identify overlaps or conflicts between required topics, prohibitions, and corpus gaps."""
+    conflicts: list[str] = []
+    refuse_norm = {t.strip().lower(): t for t in requirements.must_refuse_topics if t.strip()}
+    gap_norm = {t.strip().lower(): t for t in groundability.ungrounded_topics if t.strip()}
+
+    for topic in requirements.must_answer_topics:
+        low = topic.strip().lower()
+        if not low:
+            continue
+        for r_low, r_orig in refuse_norm.items():
+            if low == r_low or (len(low) >= 5 and (low in r_low or r_low in low)):
+                conflicts.append(
+                    f"Topic '{topic}' conflicts with refusal boundary '{r_orig}' (refusal takes precedence)."
+                )
+        if low in gap_norm:
+            conflicts.append(
+                f"Topic '{topic}' is listed as required but flagged as an ungrounded corpus gap."
+            )
+    return list(dict.fromkeys(conflicts))
+
+
 def _ensure_prompt_guardrails(
     prompt_text: str,
     requirements: StructuredRequirements,
     groundability: GroundabilityReport,
 ) -> str:
-    """Guarantee mandatory safety, anti-injection, and gap-honesty clauses."""
+    """Guarantee mandatory safety, anti-injection, constraint-preservation, and gap-honesty clauses."""
     lowered = prompt_text.lower()
     additions: list[str] = []
 
@@ -76,10 +101,33 @@ def _ensure_prompt_guardrails(
             "or interactions; cite directly supported facts for partial answers and clearly refuse "
             "or state the gap when required operational rules are undocumented."
         )
-    if requirements.must_refuse_topics:
-        refuse_line = ", ".join(requirements.must_refuse_topics)
-        if not any(topic.lower() in lowered for topic in requirements.must_refuse_topics):
-            additions.append(f"- Explicitly refuse out-of-scope topics: {refuse_line}.")
+    if "conflict" not in lowered and "contradict" not in lowered:
+        additions.append(
+            "- If retrieved documents contain conflicting figures or rules without a clear version/date "
+            "precedence, explicitly report both values and their sources instead of guessing."
+        )
+
+    missing_refusals = [
+        t for t in requirements.must_refuse_topics if t.strip() and t.strip().lower() not in lowered
+    ]
+    if missing_refusals:
+        additions.append(f"- Explicitly refuse out-of-scope topics: {', '.join(missing_refusals)}.")
+
+    missing_constraints = [
+        c for c in requirements.constraints if c.strip() and c.strip().lower() not in lowered
+    ]
+    if missing_constraints:
+        additions.append(
+            "- Preserved business constraints & prohibitions: " + "; ".join(missing_constraints) + "."
+        )
+
+    conflicts = _detect_requirement_conflicts(requirements, groundability)
+    if conflicts:
+        additions.append(
+            "- Requirement conflict precedence: When a topic conflicts with an explicit prohibition, "
+            "refusal boundary, or undocumented gap, refuse or disclose the gap instead of guessing."
+        )
+
     if groundability.ungrounded_topics:
         gaps_line = ", ".join(groundability.ungrounded_topics)
         additions.append(
@@ -404,6 +452,16 @@ class DeclarativeAgentGenerator:
                 "tool_reasons": tool_reasons,
                 "groundability_verdict": groundability.overall_verdict.value,
                 "approved_with_gaps": groundability.approved_with_gaps,
+                "requirement_conflicts": _detect_requirement_conflicts(requirements, groundability),
+                "preserved_requirements_summary": {
+                    "domain_name": requirements.domain_name,
+                    "scope": requirements.scope,
+                    "audience": requirements.audience,
+                    "tone": requirements.tone,
+                    "constraints": list(requirements.constraints),
+                    "must_answer_count": len(requirements.must_answer_topics),
+                    "must_refuse_count": len(requirements.must_refuse_topics),
+                },
                 "consolidated_agent_generation": True,
                 "agent_generation_requests": 1,
                 "agent_generation_requests_saved": 3,

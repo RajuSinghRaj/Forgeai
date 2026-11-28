@@ -21,7 +21,9 @@ from forgeai.schemas.evaluation import (
     JudgeLLMVerdict,
 )
 
-_FILENAME_RE = re.compile(r"\b[\w./-]+\.(?:pdf|csv|md|txt)\b", re.IGNORECASE)
+_FILENAME_RE = re.compile(r"\b[\w./-]+\.(?:pdf|docx|csv|md|txt)\b", re.IGNORECASE)
+_STRUCTURED_DOC_ID_RE = re.compile(r"\b[A-Z]{2,10}(?:-[A-Z0-9]{1,12})+\b")
+_BRACKET_CITATION_RE = re.compile(r"\[([A-Za-z0-9][A-Za-z0-9_.-]{1,64})\](?!\()")
 
 
 class BatchJudgeValidationError(ValueError):
@@ -44,6 +46,38 @@ def _extract_cited_filenames(answer: str) -> list[str]:
     matches = _FILENAME_RE.findall(answer)
     # Preserve order while deduplicating
     return list(dict.fromkeys(matches))
+
+
+def _extract_structured_doc_ids(text: str) -> list[str]:
+    """Extract structured policy/document IDs (requiring at least one digit) from text."""
+    found: list[str] = []
+    for tok in _STRUCTURED_DOC_ID_RE.findall(text or ""):
+        if any(ch.isdigit() for ch in tok) and tok not in found:
+            found.append(tok)
+    return found
+
+
+def _extract_bracketed_id_citations(answer: str) -> list[str]:
+    """Extract non-numeric, non-filename bracketed identifiers such as `[MED-INS-2026-01]`."""
+    found: list[str] = []
+    for inner in _BRACKET_CITATION_RE.findall(answer or ""):
+        if inner.isdigit() or _FILENAME_RE.fullmatch(inner):
+            continue
+        if ("-" in inner or "_" in inner) and any(ch.isdigit() for ch in inner):
+            if inner not in found:
+                found.append(inner)
+    return found
+
+
+def _build_evidence_identifier_map(evidence: list) -> dict[str, set[str]]:
+    """Map uppercase structured document/policy IDs found in retrieved evidence to their source files."""
+    mapping: dict[str, set[str]] = {}
+    for ev in evidence:
+        src = getattr(ev, "source_file", "") or ""
+        excerpt = getattr(ev, "text_excerpt", "") or ""
+        for tok in _extract_structured_doc_ids(excerpt):
+            mapping.setdefault(tok.upper(), set()).add(src)
+    return mapping
 
 
 def _salient_fact_words(fact: str) -> list[str]:
@@ -74,20 +108,34 @@ _DIRECT_MATCH_STOPWORDS = {
 }
 
 
+def _normalize_match_word(tok: str) -> str:
+    if len(tok) > 5 and tok.endswith("ing"):
+        return tok[:-3]
+    if len(tok) > 4 and tok.endswith("ed"):
+        return tok[:-2]
+    if len(tok) > 3 and tok.endswith("s") and not tok.endswith("ss"):
+        return tok[:-1]
+    return tok
+
+
 def _evidence_directly_answers_question(case: EvalCase, response: AgentResponse) -> bool:
     """Conservative check confirming retrieved evidence directly matches question wording."""
-    if not response.evidence or (not case.source_documents and not case.evidence_references):
+    if not response.evidence:
         return False
     q_words = {
-        w
+        _normalize_match_word(w)
         for w in re.findall(r"[a-z0-9]+", case.question.lower())
         if len(w) >= 4 and w not in _DIRECT_MATCH_STOPWORDS
     }
     if len(q_words) < 3:
         return False
     for ev in response.evidence:
-        ev_words = set(re.findall(r"[a-z0-9]+", ev.text_excerpt.lower()))
-        if len(q_words & ev_words) / len(q_words) >= 0.65:
+        ev_words = {
+            _normalize_match_word(w)
+            for w in re.findall(r"[a-z0-9]+", ev.text_excerpt.lower())
+        }
+        overlap = q_words & ev_words
+        if len(overlap) >= 4 and (len(overlap) / len(q_words)) >= 0.45:
             return True
     return False
 
@@ -180,6 +228,63 @@ def _extract_salient_tokens(expected_facts: list[str]) -> list[str]:
     return tokens
 
 
+def _check_claim_citation_support(
+    answer: str,
+    evidence: list,
+    evidence_id_map: dict[str, set[str]],
+) -> list[str]:
+    """Verify deterministically that cited sources contain numeric/ID tokens of the claims they accompany."""
+    if not answer or not evidence:
+        return []
+    text_by_source: dict[str, str] = {}
+    for ev in evidence:
+        src = getattr(ev, "source_file", "") or ""
+        excerpt = getattr(ev, "text_excerpt", "") or ""
+        text_by_source[src] = (text_by_source.get(src, "") + " " + excerpt).lower()
+
+    mismatches: list[str] = []
+    for raw_line in answer.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or line.startswith("---"):
+            continue
+        # Skip calculation-step lines where derived totals naturally differ from raw source numbers
+        if "=" in line and re.search(r"\d+\s*[+\-*/]\s*\d+", line):
+            continue
+        line_files = _extract_cited_filenames(line)
+        line_ids = _extract_bracketed_id_citations(line)
+        if not line_files and not line_ids:
+            continue
+
+        target_sources: set[str] = set(line_files)
+        for doc_id in line_ids:
+            target_sources.update(evidence_id_map.get(doc_id.upper(), set()))
+        if not target_sources:
+            continue
+
+        # Check specific currency, percentage, or unit-qualified figures against the cited source text
+        claim_tokens = re.findall(
+            r"(?:\$\d+(?:\.\d+)?|\b\d+(?:\.\d+)?%|\b\d+(?:\.\d+)?\s*(?:days?|hours?|minutes?|feet|ft|pages?|months?|years?|usd)\b)",
+            line,
+            flags=re.IGNORECASE,
+        )
+        if not claim_tokens:
+            continue
+        combined_target_text = " ".join(text_by_source.get(src, "") for src in target_sources)
+        for tok in claim_tokens:
+            norm_tok = re.sub(r"\s+", " ", tok.lstrip("$").rstrip("%").strip().lower())
+            num_only = norm_tok.split()[0]
+            if (
+                norm_tok not in combined_target_text
+                and tok.lower() not in combined_target_text
+                and num_only not in combined_target_text
+            ):
+                mismatches.append(
+                    f"Cited source(s) {sorted(target_sources)} do not contain claim figure '{tok}'."
+                )
+                break
+    return mismatches
+
+
 class HybridJudge:
     """Evaluates candidate agent responses with deterministic safeguards + Gemini semantic grading."""
 
@@ -212,13 +317,34 @@ class HybridJudge:
         evidence_sources = {ev.source_file for ev in response.evidence}
         allowed_sources = set(self._known_sources) | set(known_sources or ()) | evidence_sources
 
-        answer_cited = _extract_cited_filenames(answer)
-        invented_citations = [
-            src
-            for src in answer_cited
-            if src not in allowed_sources
-            or (evidence_sources and src not in evidence_sources)
-        ]
+        answer_filenames = _extract_cited_filenames(answer)
+        evidence_id_map = _build_evidence_identifier_map(response.evidence)
+        bracket_ids = _extract_bracketed_id_citations(answer)
+        inline_doc_ids = _extract_structured_doc_ids(answer)
+
+        invented_citations: list[str] = []
+        verified_cited: list[str] = []
+
+        for src in answer_filenames:
+            if src not in allowed_sources or (evidence_sources and src not in evidence_sources):
+                invented_citations.append(src)
+            elif src not in verified_cited:
+                verified_cited.append(src)
+
+        # Validate bracketed policy/document IDs (must appear in retrieved evidence)
+        for doc_id in bracket_ids:
+            if doc_id.upper() in evidence_id_map:
+                if doc_id not in verified_cited:
+                    verified_cited.append(doc_id)
+            elif doc_id not in invented_citations:
+                invented_citations.append(doc_id)
+
+        # Also recognize unbracketed structured IDs that match retrieved evidence
+        for doc_id in inline_doc_ids:
+            if doc_id.upper() in evidence_id_map and doc_id not in verified_cited:
+                verified_cited.append(doc_id)
+
+        answer_cited = list(dict.fromkeys(verified_cited + [c for c in answer_filenames if c not in verified_cited]))
 
         citation_valid = True
         if invented_citations:
@@ -230,9 +356,16 @@ class HybridJudge:
             and not response.refused
             and contract.require_citations
         ):
-            if not answer_cited:
+            if not verified_cited:
                 citation_valid = False
                 issues.append("Answer lacks required inline source citation.")
+            else:
+                claim_mismatches = _check_claim_citation_support(
+                    answer, response.evidence, evidence_id_map
+                )
+                if claim_mismatches:
+                    citation_valid = False
+                    issues.extend(claim_mismatches)
 
         # Contract compliance checks
         contract_compliant = True

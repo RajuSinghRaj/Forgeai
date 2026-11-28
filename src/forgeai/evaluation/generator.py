@@ -103,19 +103,39 @@ _EVAL_STOPWORDS = {
 }
 
 
+def _stem_token(tok: str) -> str:
+    """Lightweight suffix normalization for domain-independent token matching."""
+    if len(tok) > 5 and tok.endswith("ing"):
+        return tok[:-3]
+    if len(tok) > 4 and tok.endswith("ed"):
+        return tok[:-2]
+    if len(tok) > 4 and tok.endswith("es"):
+        return tok[:-2]
+    if len(tok) > 3 and tok.endswith("s") and not tok.endswith("ss"):
+        return tok[:-1]
+    return tok
+
+
 def _content_tokens(text: str) -> set[str]:
     return {
-        tok
+        _stem_token(tok)
         for tok in re.findall(r"[a-z0-9]+", text.lower())
         if len(tok) > 2 and tok not in _EVAL_STOPWORDS
     }
+
+
+_UNSPECIFIED_IN_UNIT_RE = re.compile(
+    r"\b(?:not\s+(?:specified|defined|documented|covered|provided|included)\s+in\s+this\s+"
+    r"(?:policy|document|schedule|corpus)|governed\s+by\s+individual\s+[^.]+)\b",
+    re.IGNORECASE,
+)
 
 
 def _find_contradictory_refusal_cases(
     cases: list[EvalCase],
     units: list[DocumentUnit],
 ) -> list[dict[str, Any]]:
-    """Detect REFUSE cases whose cited corpus units appear to directly contain the answer tokens."""
+    """Detect REFUSE cases whose corpus units appear to directly contain the answer tokens."""
     if not units:
         return []
     by_source: dict[str, list[DocumentUnit]] = defaultdict(list)
@@ -134,8 +154,11 @@ def _find_contradictory_refusal_cases(
             for unit in by_source.get(src_prefix, []):
                 if unit not in candidate_units:
                     candidate_units.append(unit)
+
+        has_explicit_refs = bool(candidate_units)
         if not candidate_units:
-            continue
+            # Validate against the available document corpus even when expected references are omitted.
+            candidate_units = list(units)
 
         q_tokens = _content_tokens(case.question)
         if len(q_tokens) < 4:
@@ -152,18 +175,30 @@ def _find_contradictory_refusal_cases(
             unit_tokens = _content_tokens(unit.text)
             overlap = q_tokens & unit_tokens
             ratio = len(overlap) / len(q_tokens)
-            min_ratio = 0.50 if case.evidence_references else 0.55
+            # If the same sentence explicitly states the matching topic is "not specified/defined", it's a valid refusal.
+            if _UNSPECIFIED_IN_UNIT_RE.search(unit.text):
+                for m in _UNSPECIFIED_IN_UNIT_RE.finditer(unit.text):
+                    sent_start = max(unit.text.rfind(".", 0, m.start()), unit.text.rfind("\n", 0, m.start())) + 1
+                    next_dot = unit.text.find(".", m.end())
+                    next_nl = unit.text.find("\n", m.end())
+                    candidates = [p for p in (next_dot, next_nl) if p != -1]
+                    sent_end = min(candidates) if candidates else len(unit.text)
+                    sent_tokens = _content_tokens(unit.text[sent_start:sent_end])
+                    if len(q_tokens & sent_tokens) >= 2:
+                        overlap = set()
+                        break
+            min_ratio = 0.45 if has_explicit_refs else (0.50 if case.source_documents else 0.45)
             if len(overlap) >= 4 and ratio >= min_ratio:
                 conflicts.append(
                     {
                         "index": idx,
                         "case": case.model_dump(mode="json"),
                         "error": (
-                            f"Case sets expected_behavior='refuse', yet referenced corpus unit "
+                            f"Case sets expected_behavior='refuse', yet corpus unit "
                             f"[{unit.source_file} | {unit.unit_label}] strongly matches the question "
                             f"terms ({sorted(overlap)[:6]}). Verify the passage: convert to "
-                            f"expected_behavior='answer' with concrete expected_facts if answered, or "
-                            f"re-scope the refusal to genuinely absent/unstated information."
+                            f"expected_behavior='answer' with concrete expected_facts and source_documents "
+                            f"if answered, or re-scope the refusal to genuinely absent/unstated information."
                         ),
                     }
                 )

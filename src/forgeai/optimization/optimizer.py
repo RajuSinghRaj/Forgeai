@@ -384,8 +384,30 @@ class CriticOptimizer:
     def evaluate_acceptance(
         before: IterationScorecard,
         after: IterationScorecard,
+        *,
+        before_suite_hash: str | None = None,
+        after_suite_hash: str | None = None,
     ) -> tuple[bool, str, dict[str, float], list[str]]:
         """Decide whether candidate improves overall quality without damaging core metrics."""
+        if after.is_partial:
+            return (
+                False,
+                "Rejected: candidate evaluation is partial/incomplete and cannot replace best.",
+                {},
+                ["partial_evaluation"],
+            )
+
+        left_hash = before_suite_hash or before.eval_suite_sha256
+        right_hash = after_suite_hash or after.eval_suite_sha256
+        if left_hash and right_hash and left_hash != right_hash:
+            return (
+                False,
+                "Rejected: cross-suite comparison is invalid "
+                f"(before={left_hash[:12]}..., after={right_hash[:12]}...).",
+                {},
+                ["eval_suite_mismatch"],
+            )
+
         deltas = compute_metric_deltas(before, after)
         regressions = [
             f"{metric} ({deltas[metric]:+.4f})"

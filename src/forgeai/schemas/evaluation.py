@@ -96,8 +96,10 @@ class RetrievedEvidence(BaseModel):
     doc_id: str = Field(..., min_length=1)
     source_file: str = Field(..., min_length=1)
     unit_label: str = Field(..., description="Page number, CSV row range, or section identifier.")
+    section: str | None = Field(default=None, description="Optional section or heading metadata.")
     text_excerpt: str = Field(..., min_length=1)
     distance: float | None = None
+    similarity: float | None = None
 
 
 class JudgeLLMVerdict(BaseModel):
@@ -209,6 +211,9 @@ class IterationScorecard(BaseModel):
     failure_counts: dict[FailureClassification, int] = Field(default_factory=dict)
     is_partial: bool = False
     expected_total_cases: int | None = None
+    eval_suite_sha256: str = ""
+    category_counts: dict[str, int] = Field(default_factory=dict)
+    applicable_metrics: dict[str, bool] = Field(default_factory=dict)
 
 
 class OptimizationChange(BaseModel):

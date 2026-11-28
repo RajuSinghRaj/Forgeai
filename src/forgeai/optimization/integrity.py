@@ -34,6 +34,24 @@ def verify_eval_suite_integrity(eval_cases: list[EvalCase], expected_hash: str) 
         )
 
 
+def are_suites_comparable(hash_a: str, hash_b: str) -> bool:
+    """Return True iff both suite SHA-256 hashes are non-empty and identical."""
+    return bool(hash_a and hash_b and hash_a == hash_b)
+
+
+def assert_comparable_suites(baseline_hash: str, candidate_hash: str) -> None:
+    """Reject cross-suite comparisons when baseline and candidate suite SHA-256 hashes differ."""
+    if not baseline_hash or not candidate_hash:
+        raise EvalIntegrityError(
+            "Cannot compare evaluation runs without non-empty eval_suite_sha256 hashes."
+        )
+    if baseline_hash != candidate_hash:
+        raise EvalIntegrityError(
+            "Cross-suite comparison rejected: baseline and candidate ran on different "
+            f"evaluation suites (baseline={baseline_hash[:12]}..., candidate={candidate_hash[:12]}...)."
+        )
+
+
 def snapshot_eval_suite(eval_cases: list[EvalCase]) -> tuple[list[EvalCase], str]:
     """Return a deep copy of `eval_cases` paired with its SHA-256 fingerprint."""
     frozen = [case.model_copy(deep=True) for case in eval_cases]

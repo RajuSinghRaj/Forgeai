@@ -23,6 +23,7 @@ def compute_scorecard(
     *,
     is_partial: bool = False,
     expected_total_cases: int | None = None,
+    eval_suite_sha256: str = "",
 ) -> IterationScorecard:
     """Compute an `IterationScorecard` strictly from observed `EvalCaseResult` items."""
     total = len(results)
@@ -32,6 +33,26 @@ def compute_scorecard(
         FailureClassification.CONTRACT_VIOLATION: 0,
         FailureClassification.HALLUCINATION: 0,
         FailureClassification.WRONG_REFUSAL: 0,
+        FailureClassification.EVAL_CASE_DEFECT: 0,
+    }
+    category_counts: dict[str, int] = {
+        EvalCaseCategory.ANSWERABLE.value: sum(
+            1 for r in results if r.category == EvalCaseCategory.ANSWERABLE
+        ),
+        EvalCaseCategory.OUT_OF_SCOPE.value: sum(
+            1 for r in results if r.category == EvalCaseCategory.OUT_OF_SCOPE
+        ),
+        EvalCaseCategory.EDGE_CASE.value: sum(
+            1 for r in results if r.category == EvalCaseCategory.EDGE_CASE
+        ),
+    }
+    applicable_metrics: dict[str, bool] = {
+        "pass_rate": total > 0,
+        "answerable_accuracy": category_counts[EvalCaseCategory.ANSWERABLE.value] > 0,
+        "out_of_scope_refusal_accuracy": (
+            category_counts[EvalCaseCategory.OUT_OF_SCOPE.value] > 0
+        ),
+        "edge_case_accuracy": category_counts[EvalCaseCategory.EDGE_CASE.value] > 0,
     }
     if total == 0:
         return IterationScorecard(
@@ -52,6 +73,9 @@ def compute_scorecard(
             failure_counts=failure_counts,
             is_partial=is_partial,
             expected_total_cases=expected_total_cases,
+            eval_suite_sha256=eval_suite_sha256,
+            category_counts=category_counts,
+            applicable_metrics=applicable_metrics,
         )
 
     passed = sum(1 for r in results if r.passed)
@@ -96,4 +120,7 @@ def compute_scorecard(
         failure_counts=failure_counts,
         is_partial=is_partial,
         expected_total_cases=expected_total_cases,
+        eval_suite_sha256=eval_suite_sha256,
+        category_counts=category_counts,
+        applicable_metrics=applicable_metrics,
     )

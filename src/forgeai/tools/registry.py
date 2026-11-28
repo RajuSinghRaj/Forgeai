@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import csv
+import math
 import operator
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -37,11 +38,17 @@ _SAFE_MATH_FUNCS: dict[str, Callable[..., float]] = {
 def _safe_eval_math_node(node: ast.AST) -> float:
     if isinstance(node, ast.Expression):
         return _safe_eval_math_node(node.body)
-    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+    if (
+        isinstance(node, ast.Constant)
+        and isinstance(node.value, (int, float))
+        and not isinstance(node.value, bool)
+    ):
         return float(node.value)
     if isinstance(node, ast.BinOp) and type(node.op) in _BINARY_OPS:
         left = _safe_eval_math_node(node.left)
         right = _safe_eval_math_node(node.right)
+        if isinstance(node.op, (ast.Div, ast.FloorDiv, ast.Mod)) and right == 0.0:
+            raise ValueError("Division by zero is not allowed.")
         if isinstance(node.op, ast.Pow) and abs(right) > 100:
             raise ValueError("Exponent magnitude exceeds safe limit (100).")
         return float(_BINARY_OPS[type(node.op)](left, right))
@@ -52,19 +59,33 @@ def _safe_eval_math_node(node: ast.AST) -> float:
         if fn is None or node.keywords:
             raise ValueError(f"Unsupported math function: {node.func.id}")
         args = [_safe_eval_math_node(arg) for arg in node.args]
-        return float(fn(*args))
+        if node.func.id == "round" and len(args) == 2:
+            if not args[1].is_integer():
+                raise ValueError("round() precision must be an integer.")
+            return float(round(args[0], int(args[1])))
+        try:
+            return float(fn(*args))
+        except TypeError as exc:
+            raise ValueError(f"Invalid arguments for {node.func.id}(): {exc}") from exc
     if isinstance(node, ast.List):
-        # Allowed solely as argument to safe aggregation functions like sum([...]).
         raise ValueError("Use comma-separated arguments for min/max instead of nested lists.")
     raise ValueError(f"Disallowed expression element: {type(node).__name__}")
 
 
 def _evaluate_math_expression(expression: str) -> float:
+    if not isinstance(expression, str):
+        raise ValueError("Expression must be a string.")
     cleaned = expression.strip()
     if not cleaned or len(cleaned) > 200:
         raise ValueError("Expression must be 1..200 characters.")
-    tree = ast.parse(cleaned, mode="eval")
-    return _safe_eval_math_node(tree)
+    try:
+        tree = ast.parse(cleaned, mode="eval")
+    except SyntaxError as exc:
+        raise ValueError(f"Invalid math expression: {exc.msg}") from exc
+    result = _safe_eval_math_node(tree)
+    if not math.isfinite(result):
+        raise ValueError("Math expression produced a non-finite result.")
+    return result
 
 
 def resolve_contained_csv_path(documents_dir: Path, file_name: str) -> Path:
@@ -175,10 +196,14 @@ def build_default_registry(
     """Register standard domain-independent tools for generated agents."""
     registry = ToolRegistry(documents_dir=documents_dir)
 
-    def retrieve_documents(query: str, top_k: int = 5) -> list[dict[str, Any]]:
+    def retrieve_documents(
+        query: str,
+        top_k: int = 5,
+        score_threshold: float | None = None,
+    ) -> list[dict[str, Any]]:
         if vector_store is None:
             raise RuntimeError("No vector_store configured for retrieve_documents.")
-        results = vector_store.query(query, top_k=top_k)
+        results = vector_store.query(query, top_k=top_k, score_threshold=score_threshold)
         return [item.model_dump() for item in results]
 
     def inspect_csv_records(
