@@ -6,7 +6,23 @@
 
 **Live Application:** [https://agent-forgeai.streamlit.app/](https://agent-forgeai.streamlit.app/)
 
-ForgeAI is a domain-independent, document-grounded agent factory. Given an unseen business brief and a corpus of source documents (`.pdf`, `.docx`, `.csv`, `.txt`, `.md`), it automates requirements intake, corpus groundability verification, declarative agent synthesis, reproducible evaluation suite generation, hybrid judging, bounded Critic–Optimizer iterations (0–3), checkpointed resume, and audit-grade reporting.
+---
+
+## About
+
+**ForgeAI** is a domain-independent, document-grounded agent factory designed to turn raw business briefs and internal document corpora (`.pdf`, `.docx`, `.csv`, `.txt`, `.md`) into verified, citation-backed AI assistants—without domain-specific hardcoding.
+
+Instead of shipping unverified prompts, ForgeAI enforces an end-to-end engineering pipeline:
+- **Intake & Groundability:** Clarifies ambiguous briefs and verifies that user requirements are actually supported by the uploaded documents before building.
+- **Declarative Synthesis:** Generates a versioned agent blueprint with strict `OutputContract` rules, thresholded ChromaDB retrieval, CSV fallback lookup, and deterministic `calculate_math` execution.
+- **Reproducible Evaluation & Bounded Optimization:** Builds a SHA-256 locked evaluation suite (`>= 20` cases), grades responses with a hybrid deterministic + LLM judge, and runs up to 3 Critic–Optimizer iterations with cross-suite and regression guards.
+- **Audit-Grade Reporting:** Exports full JSON artifacts and PDF evaluation reports (see [`results/`](results/)).
+
+---
+
+## Demo Video
+
+> *Walkthrough video coming soon — drag and drop your `.mp4` or `.mov` recording directly into this section in GitHub's README editor to embed a native video player.*
 
 ---
 
