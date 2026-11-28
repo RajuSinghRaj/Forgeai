@@ -1,0 +1,133 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7133 >>
+stream
+q
+0.240 0.220 0.720 rg
+0.75 w
+0.240 0.220 0.720 RG
+48.00 704.00 516.00 52.00 re B
+Q
+BT /F2 15.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 64.00 734.00 Tm (ForgeAI -- Evaluation Quality Report) Tj ET
+BT /F1 9.5 Tf 0.860 0.900 0.990 rg 1 0 0 1 64.00 716.00 Tm (Retained Best Complete Scorecard | Evidence-Grounded Agent Assessment) Tj ET
+q
+0.960 0.970 0.990 rg
+0.75 w
+0.840 0.870 0.940 RG
+48.00 590.00 516.00 106.00 re B
+Q
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 682.00 Tm (Agent Name & Version:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 682.00 Tm (Orion HR Policy Assistant \(orion_hr_policy_assistant_1cf80c67\) v2) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 667.00 Tm (Evaluation Date:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 667.00 Tm (2026-11-28 18:38 UTC) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 652.00 Tm (Suite SHA-256:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 652.00 Tm (883ec27065a99e0ae94ca3be8b6d8158e0cd69e4b605412027bdd50c8514f101) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 637.00 Tm (Iteration Evaluated:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 637.00 Tm (Iteration 2) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 622.00 Tm (Run ID:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 622.00 Tm (upload_20261128_183006_640bd8a6) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 607.00 Tm (Gemini Model:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 607.00 Tm (gemini-3.5-flash-lite) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 566.00 Tm (Retained Best Complete Scorecard) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 561.00 m 564.00 561.00 l S Q
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+48.00 494.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 58.00 533.00 Tm (Pass Rate) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 58.00 515.00 Tm (95%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 58.00 502.00 Tm (19/20 passed) Tj ET
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+179.00 494.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 189.00 533.00 Tm (Grounding Rate) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 189.00 515.00 Tm (100%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 189.00 502.00 Tm (Avg score 1.00) Tj ET
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+310.00 494.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 320.00 533.00 Tm (Citation Accuracy) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 320.00 515.00 Tm (95%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 320.00 502.00 Tm (Avg correctness 1.00) Tj ET
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+441.00 494.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 451.00 533.00 Tm (Contract Compliance) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 451.00 515.00 Tm (100%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 451.00 502.00 Tm (Failed cases: 1) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 480.00 Tm (Total Cases: 20 | Passed Cases: 19 | Failed Cases: 1 | Answerable Accuracy: 100% |) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 467.00 Tm (Out-of-Scope Refusal: 100% | Edge Case Accuracy: 83%) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 446.00 Tm (Optimization Summary) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 441.00 m 564.00 441.00 l S Q
+BT /F2 9.5 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 428.00 Tm (Optimization Iterations: 2 | Stop Reason: target_pass_rate_achieved) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 414.50 Tm (- Iteration 1 [EARLY-STOPPED / PARTIAL \(REJECTED\)]: Early stopped after 10/20 cases: pass_rate) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 402.00 Tm (  can at best tie \(75.00%\) and edge_case_accuracy cannot avoid regression \(-0.3334\).) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 389.50 Tm (- Iteration 2 [ACCEPTED]: Accepted: pass_rate improved by +0.2000.) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 369.00 Tm (Individual Failure Cases \(1\)) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 364.00 m 564.00 364.00 l S Q
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 351.00 Tm (eval_edge_006 [prompt_defect] -- Using HR-LEV-2026-01 and employee records for Fatima) Tj ET
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 338.00 Tm (Al-Harbi \(EMP-103, tenure 7 years, PTO used 15 days\), calculate her remaining PTO balance) Tj ET
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 325.00 Tm (and show step-by-step math.) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 312.00 Tm (Explanation: The agent accurately synthesized Fatima Al-Harbi's tenure and PTO usage to) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 300.00 Tm (calculate 11 remaining days, adhering to all expected facts despite a minor citation) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 288.00 Tm (note from deterministic pre-checks. | Deterministic issues: Cited source\(s\)) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 276.00 Tm (['employee_directory_and_leave.csv'] do not contain claim figure '26 days'. |) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 264.00 Tm (Disagreements: LLM judged answer grounded despite missing required inline source) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 252.00 Tm (citations.) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 240.00 Tm (Deterministic Issues: Cited source\(s\) ['employee_directory_and_leave.csv'] do not) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 228.50 Tm (contain claim figure '26 days'.) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 205.00 Tm (Honest Limitations & Remaining Failures) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 200.00 m 564.00 200.00 l S Q
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 187.00 Tm (- Remaining failure eval_edge_006 [prompt_defect]: Using HR-LEV-2026-01 and employee records) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 174.50 Tm (  for Fatima Al-Harbi \(EMP-103, tenure 7 years, PTO used 15 days\), calculate her remaining PTO) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 162.00 Tm (  balance and show step-by-step math.) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 149.50 Tm (- Iteration 1 candidate rejected: Early stopped after 10/20 cases: pass_rate can at best tie) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 137.00 Tm (  \(75.00%\) and edge_case_accuracy cannot avoid regression \(-0.3334\).) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 124.50 Tm (- Iteration 1 candidate early-stopped: Early stopped after 10/20 cases: pass_rate can at best) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 112.00 Tm (  tie \(75.00%\) and edge_case_accuracy cannot avoid regression \(-0.3334\).) Tj ET
+q 0.5 w 0.84 0.86 0.91 RG 48.00 38.00 m 564.00 38.00 l S Q
+BT /F1 8.0 Tf 0.45 0.49 0.56 rg 1 0 0 1 48.00 25.00 Tm (ForgeAI Evaluation Report | orion_hr_policy_assistant_1cf80c67 v2) Tj ET
+BT /F1 8.0 Tf 0.45 0.49 0.56 rg 1 0 0 1 508.00 25.00 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000007505 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+7641
+%%EOF

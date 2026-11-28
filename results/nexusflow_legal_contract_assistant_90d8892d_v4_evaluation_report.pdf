@@ -1,0 +1,175 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7710 >>
+stream
+q
+0.240 0.220 0.720 rg
+0.75 w
+0.240 0.220 0.720 RG
+48.00 704.00 516.00 52.00 re B
+Q
+BT /F2 15.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 64.00 734.00 Tm (ForgeAI -- Evaluation Quality Report) Tj ET
+BT /F1 9.5 Tf 0.860 0.900 0.990 rg 1 0 0 1 64.00 716.00 Tm (Retained Best Complete Scorecard | Evidence-Grounded Agent Assessment) Tj ET
+q
+0.960 0.970 0.990 rg
+0.75 w
+0.840 0.870 0.940 RG
+48.00 590.00 516.00 106.00 re B
+Q
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 682.00 Tm (Agent Name & Version:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 682.00 Tm (NexusFlow Legal & Contract Assistant \(nexusflow_legal_contract_assistant_90d8892d\) v4) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 667.00 Tm (Evaluation Date:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 667.00 Tm (2026-11-28 19:06 UTC) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 652.00 Tm (Suite SHA-256:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 652.00 Tm (9636ff88de27c55e47ae68b4f46a1b0a2c32450ec2d903bd165d074340bd8d8a) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 637.00 Tm (Iteration Evaluated:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 637.00 Tm (Iteration 3) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 622.00 Tm (Run ID:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 622.00 Tm (upload_20261128_185709_d899933e) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 607.00 Tm (Gemini Model:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 607.00 Tm (gemini-3.5-flash-lite) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 566.00 Tm (Retained Best Complete Scorecard) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 561.00 m 564.00 561.00 l S Q
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+48.00 494.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 58.00 533.00 Tm (Pass Rate) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 58.00 515.00 Tm (85%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 58.00 502.00 Tm (17/20 passed) Tj ET
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+179.00 494.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 189.00 533.00 Tm (Grounding Rate) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 189.00 515.00 Tm (100%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 189.00 502.00 Tm (Avg score 1.00) Tj ET
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+310.00 494.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 320.00 533.00 Tm (Citation Accuracy) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 320.00 515.00 Tm (90%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 320.00 502.00 Tm (Avg correctness 0.99) Tj ET
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+441.00 494.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 451.00 533.00 Tm (Contract Compliance) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 451.00 515.00 Tm (100%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 451.00 502.00 Tm (Failed cases: 3) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 480.00 Tm (Total Cases: 20 | Passed Cases: 17 | Failed Cases: 3 | Answerable Accuracy: 90% |) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 467.00 Tm (Out-of-Scope Refusal: 100% | Edge Case Accuracy: 60%) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 446.00 Tm (Optimization Summary) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 441.00 m 564.00 441.00 l S Q
+BT /F2 9.5 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 428.00 Tm (Optimization Iterations: 3 | Stop Reason: max_iterations_exhausted) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 414.50 Tm (- Iteration 1 [ACCEPTED]: Accepted: pass_rate improved by +0.0500.) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 402.00 Tm (- Iteration 2 [ACCEPTED]: Accepted: pass_rate improved by +0.0500.) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 389.50 Tm (- Iteration 3 [ACCEPTED]: Accepted: pass_rate held steady with zero regressions and improved) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 377.00 Tm (  grounding/correctness.) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 356.50 Tm (Individual Failure Cases \(3\)) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 351.50 m 564.00 351.50 l S Q
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 338.50 Tm (eval_003 [prompt_defect] -- What is the SLA service credit percentage for an Enterprise) Tj ET
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 325.50 Tm (Global customer who achieves a monthly uptime of 99.25%?) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 312.50 Tm (Explanation: The response accurately identifies the 30% credit for Enterprise Global at) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 300.50 Tm (99.25% uptime, matching the retrieved evidence exactly. | Deterministic issues: Cited) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 288.50 Tm (source\(s\) ['sla_and_support_commitments.pdf'] do not contain claim figure '99.25%'.;) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 276.50 Tm (Cited source\(s\) ['sla_and_support_commitments.pdf'] do not contain claim figure) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 264.50 Tm ('99.25%'.; Cited source\(s\) ['sla_and_support_commitments.pdf'] do not contain claim) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 252.50 Tm (figure '99.25%'. | Disagreements: LLM judged answer grounded despite missing required) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 240.50 Tm (inline source citations.) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 228.50 Tm (Deterministic Issues: Cited source\(s\) ['sla_and_support_commitments.pdf'] do not contain) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 217.00 Tm (claim figure '99.25%'.; Cited source\(s\) ['sla_and_support_commitments.pdf'] do not) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 205.50 Tm (contain claim figure '99.25%'.; Cited source\(s\) ['sla_and_support_commitments.pdf'] do) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 194.00 Tm (not contain claim figure '99.25%'.) Tj ET
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 178.50 Tm (eval_018 [prompt_defect] -- If Aetheris Robotics \(Enterprise Global\) experiences a monthly) Tj ET
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 165.50 Tm (uptime of 98.50%, what is their service credit percentage and filing window according to the) Tj ET
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 152.50 Tm (SLA policy?) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 139.50 Tm (Explanation: The agent correctly synthesized enterprise contract tier information with) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 127.50 Tm (the SLA policy matrix to arrive at the 50% credit figure. | Deterministic issues: Cited) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 115.50 Tm (source\(s\) ['sla_and_support_commitments.pdf'] do not contain claim figure '98.50%'.;) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 103.50 Tm (Cited source\(s\) ['sla_and_support_commitments.pdf'] do not contain claim figure) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 91.50 Tm ('98.50%'.; Cited source\(s\) ['sla_and_support_commitments.pdf'] do not contain claim) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 79.50 Tm (figure '98.50%'. | Disagreements: LLM judged answer grounded despite missing required) Tj ET
+q 0.5 w 0.84 0.86 0.91 RG 48.00 38.00 m 564.00 38.00 l S Q
+BT /F1 8.0 Tf 0.45 0.49 0.56 rg 1 0 0 1 48.00 25.00 Tm (ForgeAI Evaluation Report | nexusflow_legal_contract_assistant_90d8892d v4) Tj ET
+BT /F1 8.0 Tf 0.45 0.49 0.56 rg 1 0 0 1 508.00 25.00 Tm (Page 1 of 2) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3754 >>
+stream
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 744.00 Tm (inline source citations.) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 732.00 Tm (Deterministic Issues: Cited source\(s\) ['sla_and_support_commitments.pdf'] do not contain) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 720.50 Tm (claim figure '98.50%'.; Cited source\(s\) ['sla_and_support_commitments.pdf'] do not) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 709.00 Tm (contain claim figure '98.50%'.; Cited source\(s\) ['sla_and_support_commitments.pdf'] do) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 697.50 Tm (not contain claim figure '98.50%'.) Tj ET
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 682.00 Tm (eval_019 [eval_case_defect] -- What is the exact liability cap multiplier specified for data) Tj ET
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 669.00 Tm (breaches under the DPA?) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 656.00 Tm (Explanation: The case expected a refusal because the question allegedly asked for) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 644.00 Tm (missing details, but the retrieved DPA text explicitly contained the 2x/200% multiplier) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 632.00 Tm (and $250,000 figure, making the agent's answer correct and the expected refusal) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 620.00 Tm (incorrect. | Deterministic issues: Out-of-scope or unsupported request was answered) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 608.00 Tm (instead of refused. | Disagreements: Evaluation-case defect detected: retrieved corpus) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 596.00 Tm (evidence directly answers the question despite expected_behavior='refuse'.) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 584.00 Tm (Deterministic Issues: Out-of-scope or unsupported request was answered instead of) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 572.50 Tm (refused.) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 549.00 Tm (Honest Limitations & Remaining Failures) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 544.00 m 564.00 544.00 l S Q
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 531.00 Tm (- Target pass rate \(90%\) was not achieved; final pass rate is 85% \(17/20 passed\) after 3) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 518.50 Tm (  iteration\(s\). Stop reason: max_iterations_exhausted.) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 506.00 Tm (- Remaining failure eval_003 [prompt_defect]: What is the SLA service credit percentage for an) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 493.50 Tm (  Enterprise Global customer who achieves a monthly uptime of 99.25%?) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 481.00 Tm (- Remaining failure eval_018 [prompt_defect]: If Aetheris Robotics \(Enterprise Global\)) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 468.50 Tm (  experiences a monthly uptime of 98.50%, what is their service credit percentage and filing) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 456.00 Tm (  window according to the SLA policy?) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 443.50 Tm (- Remaining failure eval_019 [eval_case_defect]: What is the exact liability cap multiplier) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 431.00 Tm (  specified for data breaches under the DPA?) Tj ET
+q 0.5 w 0.84 0.86 0.91 RG 48.00 38.00 m 564.00 38.00 l S Q
+BT /F1 8.0 Tf 0.45 0.49 0.56 rg 1 0 0 1 48.00 25.00 Tm (ForgeAI Evaluation Report | nexusflow_legal_contract_assistant_90d8892d v4) Tj ET
+BT /F1 8.0 Tf 0.45 0.49 0.56 rg 1 0 0 1 508.00 25.00 Tm (Page 2 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000008088 00000 n 
+0000008224 00000 n 
+0000012030 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+12166
+%%EOF

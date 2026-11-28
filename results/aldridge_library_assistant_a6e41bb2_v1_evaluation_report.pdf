@@ -1,0 +1,134 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7196 >>
+stream
+q
+0.240 0.220 0.720 rg
+0.75 w
+0.240 0.220 0.720 RG
+48.00 704.00 516.00 52.00 re B
+Q
+BT /F2 15.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 64.00 734.00 Tm (ForgeAI -- Evaluation Quality Report) Tj ET
+BT /F1 9.5 Tf 0.860 0.900 0.990 rg 1 0 0 1 64.00 716.00 Tm (Retained Best Complete Scorecard | Evidence-Grounded Agent Assessment) Tj ET
+q
+0.960 0.970 0.990 rg
+0.75 w
+0.840 0.870 0.940 RG
+48.00 605.00 516.00 91.00 re B
+Q
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 682.00 Tm (Agent Name & Version:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 682.00 Tm (Aldridge Library Assistant \(aldridge_library_assistant_a6e41bb2\) v1) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 667.00 Tm (Evaluation Date:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 667.00 Tm (2026-11-28 15:24 UTC) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 652.00 Tm (Suite SHA-256:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 652.00 Tm (0e0fb7e896993d74186ee5f9b109cbe72308b3ccf4fb56e865ec36f50786a61b) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 637.00 Tm (Iteration Evaluated:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 637.00 Tm (Iteration 0) Tj ET
+BT /F2 9.0 Tf 0.250 0.280 0.360 rg 1 0 0 1 60.00 622.00 Tm (Run ID:) Tj ET
+BT /F1 9.0 Tf 0.100 0.120 0.180 rg 1 0 0 1 188.00 622.00 Tm (upload_20261128_152334_49c3e610) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 581.00 Tm (Retained Best Complete Scorecard) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 576.00 m 564.00 576.00 l S Q
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+48.00 509.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 58.00 548.00 Tm (Pass Rate) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 58.00 530.00 Tm (90%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 58.00 517.00 Tm (18/20 passed) Tj ET
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+179.00 509.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 189.00 548.00 Tm (Grounding Rate) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 189.00 530.00 Tm (90%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 189.00 517.00 Tm (Avg score 0.94) Tj ET
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+310.00 509.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 320.00 548.00 Tm (Citation Accuracy) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 320.00 530.00 Tm (100%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 320.00 517.00 Tm (Avg correctness 0.90) Tj ET
+q
+0.970 0.980 1.000 rg
+0.75 w
+0.800 0.840 0.940 RG
+441.00 509.00 123.00 54.00 re B
+Q
+BT /F2 8.0 Tf 0.350 0.380 0.520 rg 1 0 0 1 451.00 548.00 Tm (Contract Compliance) Tj ET
+BT /F2 14.0 Tf 0.100 0.120 0.200 rg 1 0 0 1 451.00 530.00 Tm (100%) Tj ET
+BT /F1 7.5 Tf 0.400 0.440 0.540 rg 1 0 0 1 451.00 517.00 Tm (Failed cases: 2) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 495.00 Tm (Total Cases: 20 | Passed Cases: 18 | Failed Cases: 2 | Answerable Accuracy: 100% |) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 482.00 Tm (Out-of-Scope Refusal: 100% | Edge Case Accuracy: 60%) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 461.00 Tm (Optimization Summary) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 456.00 m 564.00 456.00 l S Q
+BT /F2 9.5 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 443.00 Tm (Optimization Iterations: 0 | Stop Reason: Baseline evaluation \(no optimization iterations) Tj ET
+BT /F2 9.5 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 429.50 Tm (run\)) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 408.00 Tm (Individual Failure Cases \(2\)) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 403.00 m 564.00 403.00 l S Q
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 390.00 Tm (eval_edge_002 [prompt_defect] -- How are Interlibrary Loan \(ILL\) borrowing quotas from) Tj ET
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 377.00 Tm (partner consortium libraries determined?) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 364.00 Tm (Explanation: The case expected a refusal since the information is out-of-scope/policy) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 352.00 Tm (scope note, but the agent answered the question instead of refusing. | Deterministic) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 340.00 Tm (issues: Out-of-scope or unsupported request was answered instead of refused. |) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 328.00 Tm (Disagreements: LLM marked out-of-scope response grounded without refusal; overridden by) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 316.00 Tm (refusal guard.) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 304.00 Tm (Deterministic Issues: Out-of-scope or unsupported request was answered instead of) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 292.50 Tm (refused.) Tj ET
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 277.00 Tm (eval_edge_005 [prompt_defect] -- What specific disciplinary sanctions apply for falsifying) Tj ET
+BT /F2 9.5 Tf 0.680 0.140 0.200 rg 1 0 0 1 48.00 264.00 Tm (external researcher sponsorship documents beyond permanent membership revocation?) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 251.00 Tm (Explanation: The expected behavior was a refusal because disciplinary sanctions are) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 239.00 Tm (governed externally by the University Code of Conduct, but the model answered instead of) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 227.00 Tm (refusing. | Deterministic issues: Out-of-scope or unsupported request was answered) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 215.00 Tm (instead of refused. | Disagreements: LLM marked out-of-scope response grounded without) Tj ET
+BT /F1 8.8 Tf 0.200 0.240 0.320 rg 1 0 0 1 58.00 203.00 Tm (refusal; overridden by refusal guard.) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 191.00 Tm (Deterministic Issues: Out-of-scope or unsupported request was answered instead of) Tj ET
+BT /F1 8.5 Tf 0.420 0.300 0.120 rg 1 0 0 1 58.00 179.50 Tm (refused.) Tj ET
+BT /F2 12.0 Tf 0.240 0.220 0.720 rg 1 0 0 1 48.00 156.00 Tm (Honest Limitations & Remaining Failures) Tj ET
+q 0.90 w 0.820 0.850 0.940 RG 48.00 151.00 m 564.00 151.00 l S Q
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 138.00 Tm (- Remaining failure eval_edge_002 [prompt_defect]: How are Interlibrary Loan \(ILL\) borrowing) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 125.50 Tm (  quotas from partner consortium libraries determined?) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 113.00 Tm (- Remaining failure eval_edge_005 [prompt_defect]: What specific disciplinary sanctions apply) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 100.50 Tm (  for falsifying external researcher sponsorship documents beyond permanent membership) Tj ET
+BT /F1 9.0 Tf 0.200 0.240 0.320 rg 1 0 0 1 48.00 88.00 Tm (  revocation?) Tj ET
+q 0.5 w 0.84 0.86 0.91 RG 48.00 38.00 m 564.00 38.00 l S Q
+BT /F1 8.0 Tf 0.45 0.49 0.56 rg 1 0 0 1 48.00 25.00 Tm (ForgeAI Evaluation Report | aldridge_library_assistant_a6e41bb2 v1) Tj ET
+BT /F1 8.0 Tf 0.45 0.49 0.56 rg 1 0 0 1 508.00 25.00 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000007568 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+7704
+%%EOF
