@@ -22,7 +22,9 @@ Instead of shipping unverified prompts, ForgeAI enforces an end-to-end engineeri
 
 ## Demo Video
 
-> *Walkthrough video coming soon — drag and drop your `.mp4` or `.mov` recording directly into this section in GitHub's README editor to embed a native video player.*
+[![Watch Demo Video](https://img.shields.io/badge/Watch%20Demo-Google%20Drive-4285F4?style=flat-square&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1VNPXaGvPMyFGCtNnoRS6KRDw8XjHLP4q/view?usp=drive_link)
+
+- **Walkthrough Video:** [Watch the ForgeAI End-to-End Demo](https://drive.google.com/file/d/1VNPXaGvPMyFGCtNnoRS6KRDw8XjHLP4q/view?usp=drive_link)
 
 ---
 
